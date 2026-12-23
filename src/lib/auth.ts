@@ -16,13 +16,13 @@ export async function getSession() {
 
 export async function requireUser() {
   const session = await getSession()
-  if (!session) redirect('/login')
-  return session
+if (!session) redirect('/admin-login')
+    return session
 }
 
 export async function requireAdmin(permission?: string) {
   const session = await requireUser()
-  if (session.profile.role !== 'admin') redirect('/dashboard')
+  if (session.profile.role !== 'admin') redirect('/admin-login')
   const supabase = await createClient()
   const { data } = await supabase.from('admin_permissions').select('permission').eq('admin_id', session.user.id)
   const perms = (data ?? []).map((r: { permission: string }) => r.permission)
@@ -32,4 +32,5 @@ export async function requireAdmin(permission?: string) {
     redirect('/admin?error=' + encodeURIComponent('You do not have permission for that section.'))
   }
   return { ...session, perms, can }
+  
 }

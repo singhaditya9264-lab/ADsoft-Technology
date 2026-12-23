@@ -143,8 +143,8 @@ begin
           coalesce(nullif(trim(new.raw_user_meta_data->>'full_name'), ''), 'Student'),
           nullif(trim(new.raw_user_meta_data->>'phone'), ''),
           nullif(trim(new.raw_user_meta_data->>'father_name'), ''),
-          (new.raw_user_meta_data->>'marketing_consent') = 'true');
-  return new;
+          coalesce((new.raw_user_meta_data->>'marketing_consent') = 'true', false));
+            return new;
 end $$;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();

@@ -7,14 +7,14 @@ import { SITE } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
 export const metadata = buildMetadata({
-  title: 'Internship & Training Programs',
-  description: `Internship and training programs at ${SITE.name}, Lucknow. See courses, duration, fees and certificate eligibility.`,
-  path: '/internship',
+  title: 'Career: Internship & Training Programs',
+  description: `Career, internship and training programs at ${SITE.name}, Lucknow. See programs, duration, fees and certificate eligibility.`,
+  path: '/career',
 })
 
 type Course = { id: string; title: string; description: string | null; duration: string | null; fee: number | null }
 
-export default async function InternshipPage() {
+export default async function CareerPage() {
   const supabase = await createClient()
   const [{ data: courses }, { data: rules }] = await Promise.all([
     supabase.from('courses').select('id, title, description, duration, fee').eq('is_active', true).order('created_at'),
@@ -32,15 +32,15 @@ export default async function InternshipPage() {
 
   return (
     <div className="container section">
-      <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Internship', path: '/internship' }])} />
+      <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Career', path: '/career' }])} />
       {courseLd.map((d, i) => (
         <JsonLd key={i} data={d} />
       ))}
       <div className="section-head">
-        <h1>Internship and training programs</h1>
+        <h1>Career</h1>
         <p className="muted">
-          These programs are fee-based and paid for by the student. No stipend is provided. Fees are paid manually by UPI
-          and checked by our team.
+          Our internship and training programs are fee-based and paid for by the student. No stipend is provided. After you
+          apply, our team will contact you with the next steps and payment details.
         </p>
       </div>
 
@@ -61,7 +61,7 @@ export default async function InternshipPage() {
                   <dd>{fmtMoney(c.fee)}</dd>
                 </dl>
                 <p style={{ marginTop: '1rem' }}>
-                  <Link href={`/dashboard/apply?course=${c.id}`} className="btn btn-primary">Apply now</Link>
+                  <Link href={`/career/apply?course=${c.id}`} className="btn btn-primary">Apply now</Link>
                 </p>
               </article>
             ))}

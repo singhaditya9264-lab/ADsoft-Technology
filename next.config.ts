@@ -6,6 +6,9 @@ const config: NextConfig = {
     // Payment screenshots are limited to 4 MB (Vercel's request body limit is 4.5 MB)
     serverActions: { bodySizeLimit: '4.5mb' },
   },
+    async redirects() {
+    return [{ source: '/internship', destination: '/career', permanent: true }]
+  },
   async headers() {
     return [
       {

@@ -173,3 +173,22 @@ tr:last-child td { border-bottom: 0; }
 
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 50; background: #fff; padding: .5rem 1rem; border-radius: 8px; }
+/* Hero with full background image */
+.hero-bg { min-height: clamp(460px, 62vh, 640px); display: flex; align-items: center; }
+.hero-bg-img { object-fit: cover; object-position: 65% 40%; z-index: 0; filter: brightness(1.06) contrast(1.05) saturate(1.05); }
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 42, 107, .94) 0%,
+    rgba(8, 42, 107, .88) 34%,
+    rgba(8, 42, 107, .5) 52%,
+    rgba(8, 42, 107, .12) 74%,
+    rgba(8, 42, 107, 0) 100%
+  );
+}
+.hero-content { position: relative; z-index: 2; }
+.hero-bar { z-index: 2; }
+@media (max-width: 899px) {
+  .hero-overlay { background: rgba(8, 42, 107, .84); }
+}

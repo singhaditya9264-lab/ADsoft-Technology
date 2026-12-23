@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import JsonLd from '@/components/JsonLd'
 import { buildMetadata, organizationLd } from '@/lib/seo'
 import { SERVICES, SITE, fullAddress } from '@/lib/site'
@@ -12,8 +13,8 @@ export const metadata = buildMetadata({
 const WHY = [
   { t: 'Verifiable certificates', d: 'Every certificate has a unique ID and a QR code that anyone can check on this website.' },
   { t: 'Clear process', d: 'Apply online, then track your application, payment and certificate status from your dashboard.' },
-  { t: 'Published eligibility rules', d: 'Certificate requirements are shown openly on the Internship page, so you know them before you apply.' },
-  { t: 'Local team in Lucknow', d: 'Reach us by call, WhatsApp or email, or visit us in Gomti Nagar.' },
+  { t: 'Simple process', d: 'Apply online with your resume and our team gets in touch with the next steps.' },
+    { t: 'Local team in Lucknow', d: 'Reach us by call, WhatsApp or email, or visit us in Gomti Nagar.' },
 ]
 
 export default function HomePage() {
@@ -27,8 +28,18 @@ export default function HomePage() {
     <>
       <JsonLd data={localBusiness} />
 
-      <section className="hero">
-        <div className="container">
+               <section className="hero hero-bg">
+        <Image
+          src="/office.png"
+          alt=""
+          fill
+          priority
+          quality={90}
+          sizes="100vw"
+          className="hero-bg-img"
+        />
+        <div className="hero-overlay" aria-hidden="true" />
+        <div className="container hero-content">
           <h1>{SITE.name}</h1>
           <p className="tag">{SITE.tagline}</p>
           <p>
@@ -36,13 +47,12 @@ export default function HomePage() {
             learn by doing.
           </p>
           <div className="hero-actions">
-            <Link href="/internship" className="btn btn-primary">View internships</Link>
+            <Link href="/career" className="btn btn-primary">View careers</Link>
             <Link href="/contact" className="btn btn-outline">Contact us</Link>
           </div>
         </div>
         <div className="hero-bar" aria-hidden="true" />
       </section>
-
       <section className="section">
         <div className="container split">
           <div>
@@ -80,31 +90,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="internship">
+           <section className="section" aria-labelledby="career">
         <div className="container split">
           <div>
-            <h2 id="internship">Internship and training</h2>
+            <h2 id="career">Career, internship and training</h2>
             <p>
-              Our programs are fee-based and open to students who want practical experience. Course details, duration and
-              fees are listed on the Internship page. No stipend is paid for these programs.
+              Our programs are fee-based and open to students who want practical experience. Program details, duration and
+              fees are listed on the Career page. No stipend is paid for these programs.
             </p>
             <p>
-              Register, apply, pay by UPI, and track everything from your student dashboard. Approved students receive a
+              Apply online with your resume, and our team will contact you with the next steps. Eligible students receive a
               certificate that can be verified online.
             </p>
             <div className="hero-actions">
-              <Link href="/internship" className="btn btn-secondary">See programs</Link>
-              <Link href="/register" className="btn btn-primary">Register now</Link>
+              <Link href="/career" className="btn btn-secondary">See programs</Link>
+              <Link href="/career/apply" className="btn btn-primary">Apply now</Link>
             </div>
           </div>
           <div className="card">
             <h3>How it works</h3>
             <ol className="list-clean">
-              <li>Create a student account.</li>
-              <li>Choose a program and submit your details.</li>
-              <li>Pay by UPI and upload the transaction details.</li>
-              <li>Our team verifies your payment.</li>
-              <li>Once approved, download your certificate.</li>
+              <li>Choose a program on the Career page.</li>
+              <li>Fill the application form and upload your resume.</li>
+              <li>Our team contacts you with fee and payment details.</li>
+              <li>Complete the program.</li>
+              <li>Eligible students get a certificate that can be verified online.</li>
             </ol>
           </div>
         </div>
@@ -141,9 +151,9 @@ export default function HomePage() {
       <section className="section cta-band">
         <div className="container">
           <h2>Ready to start?</h2>
-          <p className="muted">Create your account or talk to our team first.</p>
+          <p className="muted">Apply for a program or talk to our team first.</p>
           <div className="hero-actions" style={{ justifyContent: 'center' }}>
-            <Link href="/register" className="btn btn-primary">Register</Link>
+          <Link href="/career/apply" className="btn btn-primary">Apply now</Link>
             <a href={`https://wa.me/${SITE.whatsapp}`} className="btn btn-outline" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
           </div>
         </div>

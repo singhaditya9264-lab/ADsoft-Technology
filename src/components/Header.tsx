@@ -16,9 +16,8 @@ export default function Header() {
             </Link>
           ))}
         </nav>
-        <div className="header-cta">
-          <Link href="/login" className="btn btn-ghost">Login</Link>
-          <Link href="/register" className="btn btn-primary">Register</Link>
+         <div className="header-cta">
+          {/* <Link href="/career/apply" className="btn btn-primary">Apply now</Link> */}
         </div>
         <details className="mobile-menu">
           <summary aria-label="Open menu">Menu</summary>
@@ -28,8 +27,6 @@ export default function Header() {
                 {n.label}
               </Link>
             ))}
-            <Link href="/login">Login</Link>
-            <Link href="/register">Register</Link>
           </div>
         </details>
       </div>

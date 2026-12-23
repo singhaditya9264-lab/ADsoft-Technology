@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import Flash from '@/components/Flash'
 import { loginAction } from '@/actions/auth'
@@ -6,17 +5,17 @@ import { getSession } from '@/lib/auth'
 import { buildMetadata } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
-export const metadata = buildMetadata({ title: 'Login', description: 'Log in to your ADSoft Technology student account.', path: '/login', noindex: true })
+export const metadata = buildMetadata({ title: 'Admin login', description: 'Administrator login.', path: '/admin-login', noindex: true })
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string; msg?: string }> }) {
+export default async function AdminLoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const session = await getSession()
-  if (session) redirect(session.profile.role === 'admin' ? '/admin' : '/dashboard')
+  if (session?.profile.role === 'admin') redirect('/admin')
   const sp = await searchParams
   return (
     <div className="container">
       <div className="auth-wrap">
-        <h1>Login</h1>
-        <Flash error={sp.error} msg={sp.msg} />
+        <h1>Admin login</h1>
+        <Flash error={sp.error} />
         <form action={loginAction} className="form">
           <div className="field">
             <label htmlFor="email">Email</label>
@@ -28,9 +27,6 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           </div>
           <button className="btn btn-primary" type="submit">Log in</button>
         </form>
-        <p className="muted" style={{ marginTop: '1rem' }}>
-          New here? <Link href="/register">Create a student account</Link>
-        </p>
       </div>
     </div>
   )

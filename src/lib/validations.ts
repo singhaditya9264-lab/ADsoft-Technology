@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { BUDGETS, ENQUIRY_SERVICES, TIMELINES } from '@/lib/site'
 
 const uuid = z.string().uuid()
 const phone = z.string().trim().regex(/^[0-9+\-\s]{10,15}$/, 'Enter a valid phone number.')
@@ -95,3 +96,46 @@ export const adminSchemas = {
       .refine((v) => v === '' || v.startsWith('/') || v.startsWith('https://'), 'QR image must start with / or https://'),
   }),
 }
+export const publicApplicationSchema = z.object({
+  course_id: uuid,
+  full_name: text(2, 100, 'Full name'),
+  father_name: text(2, 100, 'Father’s name'),
+  email,
+  phone,
+  college: text(2, 150, 'College / institute'),
+  qualification: text(2, 100, 'Qualification'),
+  branch: optionalText(100),
+  year: text(1, 30, 'Year'),
+  city: text(2, 80, 'City'),
+  message: optionalText(500),
+})
+
+const oneOf = (list: readonly string[], label: string) =>
+  z.string().trim().refine((v) => list.includes(v), `Choose a valid ${label}.`)
+const optionalOneOf = (list: readonly string[], label: string) =>
+  z.string().trim().refine((v) => v === '' || list.includes(v), `Choose a valid ${label}.`).optional().default('')
+
+export const enquirySchema = z.object({
+  name: text(2, 100, 'Name'),
+  phone,
+  email: z.union([email, z.literal('')]).optional().default(''),
+  company: optionalText(120),
+  service: oneOf(ENQUIRY_SERVICES, 'service'),
+  budget: optionalOneOf(BUDGETS, 'budget'),
+  timeline: optionalOneOf(TIMELINES, 'timeline'),
+  message: text(10, 1000, 'Project details'),
+})
+
+export const updateEnquirySchema = z.object({
+  id: uuid,
+  status: z.enum(['new', 'contacted', 'closed']),
+  notes: optionalText(300),
+})
+
+export const generateDirectSchema = z.object({
+  application_id: z.union([uuid, z.literal('')]).optional().default(''),
+  student_name: text(2, 100, 'Name on certificate'),
+  internship_title: text(2, 150, 'Internship title'),
+  duration: text(1, 60, 'Duration'),
+  issue_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Select the issue date.'),
+})

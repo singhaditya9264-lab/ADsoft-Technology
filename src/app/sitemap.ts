@@ -5,7 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: [string, number][] = [
     ['/', 1],
     ['/about', 0.7],
-    ['/internship', 0.9],
+    ['/career', 0.9],
     ['/placement', 0.6],
     ['/verify', 0.5],
     ['/contact', 0.7],

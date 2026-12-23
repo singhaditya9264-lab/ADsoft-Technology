@@ -12,7 +12,7 @@ export default async function AdminEligibility({ searchParams }: { searchParams:
     <div className="stack">
       <h1 style={{ fontSize: '1.8rem' }}>Certificate eligibility rules</h1>
       <Flash error={sp.error} msg={sp.msg} />
-      <p className="muted">Active rules are shown on the Internship page and in the student dashboard. Add the final rules when they are decided.</p>
+      <p className="muted">Active rules are shown on the career page and in the student dashboard. Add the final rules when they are decided.</p>
       <section className="card">
         <h2>Add a rule</h2>
         <form action={saveRule} className="form form-wide">

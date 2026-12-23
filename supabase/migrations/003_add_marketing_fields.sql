@@ -10,6 +10,6 @@ begin
           coalesce(nullif(trim(new.raw_user_meta_data->>'full_name'), ''), 'Student'),
           nullif(trim(new.raw_user_meta_data->>'phone'), ''),
           nullif(trim(new.raw_user_meta_data->>'father_name'), ''),
-          (new.raw_user_meta_data->>'marketing_consent') = 'true');
-  return new;
+          coalesce((new.raw_user_meta_data->>'marketing_consent') = 'true', false));
+            return new;
 end $$;

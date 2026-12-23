@@ -1,32 +1,15 @@
 'use server'
 
-import { randomBytes } from 'node:crypto'
 import { revalidatePath } from 'next/cache'
 import { requireAdmin } from '@/lib/auth'
 import { logActivity } from '@/lib/activity'
 import { fail, ok } from '@/lib/flash'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { adminSchemas, ids } from '@/lib/validations'
+import { adminSchemas, generateDirectSchema, ids, updateEnquirySchema } from '@/lib/validations'
 
 const raw = (fd: FormData) => Object.fromEntries(fd)
 const on = (fd: FormData, k: string) => fd.get(k) === 'on'
-
-// ---------- Payments ----------
-export async function reviewPayment(fd: FormData) {
-  const admin = await requireAdmin('payments')
-  const p = adminSchemas.reviewPayment.safeParse(raw(fd))
-  if (!p.success) fail('/admin/payments', 'Invalid request.')
-  const supabase = await createClient()
-  const { error } = await supabase
-    .from('payments')
-    .update({ status: p.data.decision, admin_notes: p.data.notes || null, verified_by: admin.user.id, verified_at: new Date().toISOString() })
-    .eq('id', p.data.id)
-  if (error) fail('/admin/payments', 'Could not update the payment.')
-  await logActivity(admin.user.id, `payment_${p.data.decision}`, 'payment', p.data.id)
-  revalidatePath('/admin/payments')
-  ok('/admin/payments', `Payment ${p.data.decision}.`)
-}
 
 // ---------- Applications ----------
 export async function updateApplication(fd: FormData) {
@@ -39,6 +22,19 @@ export async function updateApplication(fd: FormData) {
   await logActivity(admin.user.id, 'application_updated', 'application', p.data.id, { status: p.data.status })
   revalidatePath('/admin/applications')
   ok('/admin/applications', 'Application updated.')
+}
+
+// ---------- Enquiries ----------
+export async function updateEnquiry(fd: FormData) {
+  const admin = await requireAdmin('enquiries')
+  const p = updateEnquirySchema.safeParse(raw(fd))
+  if (!p.success) fail('/admin/enquiries', 'Invalid request.')
+  const supabase = await createClient()
+  const { error } = await supabase.from('enquiries').update({ status: p.data.status, admin_notes: p.data.notes || null }).eq('id', p.data.id)
+  if (error) fail('/admin/enquiries', 'Could not update the enquiry.')
+  await logActivity(admin.user.id, 'enquiry_updated', 'enquiry', p.data.id, { status: p.data.status })
+  revalidatePath('/admin/enquiries')
+  ok('/admin/enquiries', 'Enquiry updated.')
 }
 
 // ---------- Courses ----------
@@ -55,7 +51,7 @@ export async function saveCourse(fd: FormData) {
   if (error) fail('/admin/courses', 'Could not save the course.')
   await logActivity(admin.user.id, id ? 'course_updated' : 'course_created', 'course', data.id)
   revalidatePath('/admin/courses')
-  revalidatePath('/internship')
+  revalidatePath('/career')
   ok('/admin/courses', 'Course saved.')
 }
 
@@ -71,67 +67,32 @@ export async function deleteCourse(fd: FormData) {
   ok('/admin/courses', 'Course deleted.')
 }
 
-// ---------- Certificate requests ----------
-export async function reviewRequest(fd: FormData) {
-  const admin = await requireAdmin('certificates')
-  const p = adminSchemas.reviewRequest.safeParse(raw(fd))
-  if (!p.success) fail('/admin/certificates', 'Invalid request.')
-
-  const db = createAdminClient()
-  const { data: req } = await db.from('certificate_requests').select('id, type').eq('id', p.data.id).single()
-  if (!req) fail('/admin/certificates', 'Request not found.')
-
-  if (p.data.decision === 'approved') {
-    if (!on(fd, 'eligibility_checked')) fail('/admin/certificates', 'Confirm that you have checked eligibility before approving.')
-    if (req.type === 'instant') {
-      const { count } = await db
-        .from('payments')
-        .select('id', { count: 'exact', head: true })
-        .eq('cert_request_id', req.id)
-        .eq('status', 'approved')
-      if (!count) fail('/admin/certificates', 'Instant requests need an approved payment before they can be approved.')
-    }
-  }
-  const supabase = await createClient()
-  const { error } = await supabase.from('certificate_requests').update({ status: p.data.decision, admin_notes: p.data.notes || null }).eq('id', p.data.id)
-  if (error) fail('/admin/certificates', 'Could not update the request.')
-  await logActivity(admin.user.id, `cert_request_${p.data.decision}`, 'certificate_request', p.data.id)
-  revalidatePath('/admin/certificates')
-  ok('/admin/certificates', `Request ${p.data.decision}.`)
+// ---------- Certificates (generated directly by an admin) ----------
+const newCertId = () => {
+  const hex = Array.from(crypto.getRandomValues(new Uint8Array(4))).map((b) => b.toString(16).padStart(2, '0')).join('')
+  return `ADS-${new Date().getFullYear()}-${hex.toUpperCase()}`
 }
-
-const newCertId = () => `ADS-${new Date().getFullYear()}-${randomBytes(5).toString('hex').toUpperCase().slice(0, 8)}`
 
 export async function generateCertificate(fd: FormData) {
   const admin = await requireAdmin('certificates')
-  const p = adminSchemas.generate.safeParse(raw(fd))
+  const p = generateDirectSchema.safeParse(raw(fd))
   if (!p.success) fail('/admin/certificates', p.error.issues[0].message)
+  if (!on(fd, 'eligibility_checked')) fail('/admin/certificates', 'Confirm that you have checked the student’s eligibility.')
 
-  const db = createAdminClient()
-  const { data: req } = await db.from('certificate_requests').select('id, student_id, status').eq('id', p.data.request_id).single()
-  if (!req || req.status !== 'approved') fail('/admin/certificates', 'Only approved requests can get a certificate.')
-  const { data: existing } = await db.from('certificates').select('id').eq('request_id', req.id).maybeSingle()
-  if (existing) fail('/admin/certificates', 'A certificate was already generated for this request.')
+  const { application_id, ...fields } = p.data
+  if (application_id) {
+    const { data: existing } = await createAdminClient().from('certificates').select('id').eq('application_id', application_id).maybeSingle()
+    if (existing) fail('/admin/certificates', 'A certificate was already generated for this application.')
+  }
 
   const supabase = await createClient()
-  let error: unknown = null
   let created: { id: string } | null = null
   for (let i = 0; i < 3 && !created; i++) {
     const res = await supabase
       .from('certificates')
-      .insert({
-        certificate_id: newCertId(),
-        student_id: req.student_id,
-        request_id: req.id,
-        student_name: p.data.student_name,
-        internship_title: p.data.internship_title,
-        duration: p.data.duration,
-        issue_date: p.data.issue_date,
-        created_by: admin.user.id,
-      })
+      .insert({ certificate_id: newCertId(), application_id: application_id || null, created_by: admin.user.id, ...fields })
       .select('id')
       .single()
-    error = res.error
     created = res.data
   }
   if (!created) fail('/admin/certificates', 'Could not generate the certificate.')
@@ -167,7 +128,7 @@ export async function saveRule(fd: FormData) {
   if (error) fail('/admin/eligibility', 'Could not save the rule.')
   await logActivity(admin.user.id, id ? 'rule_updated' : 'rule_created', 'eligibility_rule', id ?? null)
   revalidatePath('/admin/eligibility')
-  revalidatePath('/internship')
+  revalidatePath('/career')
   ok('/admin/eligibility', 'Rule saved.')
 }
 
@@ -231,20 +192,4 @@ export async function deletePlacement(fd: FormData) {
   revalidatePath('/admin/placements')
   revalidatePath('/placement')
   ok('/admin/placements', 'Placement deleted.')
-}
-
-// ---------- Website content ----------
-export async function saveContent(fd: FormData) {
-  const admin = await requireAdmin('content')
-  const p = adminSchemas.content.safeParse(raw(fd))
-  if (!p.success) fail('/admin/content', p.error.issues[0].message)
-  const supabase = await createClient()
-  const { error } = await supabase.from('site_content').upsert([
-    { key: 'upi_id', value: p.data.upi_id },
-    { key: 'upi_qr_url', value: p.data.upi_qr_url },
-  ])
-  if (error) fail('/admin/content', 'Could not save.')
-  await logActivity(admin.user.id, 'content_updated', 'site_content')
-  revalidatePath('/admin/content')
-  ok('/admin/content', 'Saved.')
 }

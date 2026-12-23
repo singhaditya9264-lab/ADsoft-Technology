@@ -9,3 +9,11 @@ export function detectFileType(buf: Uint8Array): { mime: string; ext: string } |
   return null
 }
 export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024
+/** Resume check: PDF, Word (.doc) or Word (.docx), verified from the file's first bytes. */
+export function detectResume(b: Uint8Array, filename: string): { ext: 'pdf' | 'doc' | 'docx' } | null {
+  const name = filename.toLowerCase()
+  if (b.length > 4 && b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46) return { ext: 'pdf' }
+  if (b.length > 8 && b[0] === 0xd0 && b[1] === 0xcf && b[2] === 0x11 && b[3] === 0xe0 && name.endsWith('.doc')) return { ext: 'doc' }
+  if (b.length > 4 && b[0] === 0x50 && b[1] === 0x4b && b[2] === 0x03 && b[3] === 0x04 && name.endsWith('.docx')) return { ext: 'docx' }
+  return null
+}

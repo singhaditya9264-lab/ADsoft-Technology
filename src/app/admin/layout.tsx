@@ -28,7 +28,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           {LINKS.filter(([, , p]) => !p || admin.can(p)).map(([href, text]) => (
             <Link key={href} href={href}>{text}</Link>
           ))}
-          <Link href="/dashboard">Student view</Link>
         </nav>
         <form action={logoutAction}>
           <button type="submit">Log out</button>

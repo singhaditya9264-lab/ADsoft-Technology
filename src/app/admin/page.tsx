@@ -10,15 +10,10 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
   const count = async (table: string, status: string, perm: string) =>
     admin.can(perm) ? (await supabase.from(table).select('id', { count: 'exact', head: true }).eq('status', status)).count ?? 0 : null
 
-  const [pay, app, req] = await Promise.all([
-    count('payments', 'pending', 'payments'),
-    count('applications', 'submitted', 'applications'),
-    count('certificate_requests', 'pending', 'certificates'),
-  ])
+  const [apps, enq] = await Promise.all([count('applications', 'submitted', 'applications'), count('enquiries', 'new', 'enquiries')])
   const cards: [string, number | null, string][] = [
-    ['Payments to verify', pay, '/admin/payments'],
-    ['New applications', app, '/admin/applications'],
-    ['Pending certificate requests', req, '/admin/certificates'],
+    ['New applications', apps, '/admin/applications'],
+    ['New enquiries', enq, '/admin/enquiries'],
   ]
   return (
     <div className="stack">

@@ -20,9 +20,10 @@ export const SITE = {
 export const fullAddress = `${SITE.address.street}, ${SITE.address.city}, ${SITE.address.region} – ${SITE.address.postalCode}`
 
 export const NAV = [
+  
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About Us' },
-  { href: '/internship', label: 'Internship' },
+{ href: '/career', label: 'Career' },
   { href: '/placement', label: 'Placement' },
   { href: '/verify', label: 'Verify Certificate' },
   { href: '/contact', label: 'Contact Us' },
@@ -36,3 +37,14 @@ export const SERVICES = [
   { title: 'UI/UX Design', text: 'Clear, usable interfaces designed around the people who will use them.' },
   { title: 'Training & Internships', text: 'Fee-based, skill-focused programs for students, with verifiable certificates.' },
 ]
+
+// Contact page: client enquiry form options
+export const ENQUIRY_SERVICES = [
+  'Web Development',
+  'Custom Software',
+  'Mobile Apps',
+  'UI/UX Design',
+  'Other',
+] as const
+export const BUDGETS = ['Under ₹25,000', '₹25,000 – ₹1,00,000', '₹1,00,000 – ₹5,00,000', 'Above ₹5,00,000', 'Not sure yet'] as const
+export const TIMELINES = ['As soon as possible', 'Within 1 month', '1 – 3 months', 'Flexible'] as const
