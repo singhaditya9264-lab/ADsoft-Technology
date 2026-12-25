@@ -10,9 +10,9 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
   const count = async (table: string, status: string, perm: string) =>
     admin.can(perm) ? (await supabase.from(table).select('id', { count: 'exact', head: true }).eq('status', status)).count ?? 0 : null
 
-  const [apps, enq] = await Promise.all([count('applications', 'submitted', 'applications'), count('enquiries', 'new', 'enquiries')])
+  const [jobs, enq] = await Promise.all([count('job_applications', 'new', 'jobs'), count('enquiries', 'new', 'enquiries')])
   const cards: [string, number | null, string][] = [
-    ['New applications', apps, '/admin/applications'],
+    ['New job applications', jobs, '/admin/job-applications'],
     ['New enquiries', enq, '/admin/enquiries'],
   ]
   return (

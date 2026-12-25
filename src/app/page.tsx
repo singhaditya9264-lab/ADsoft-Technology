@@ -6,15 +6,15 @@ import { SERVICES, SITE, fullAddress } from '@/lib/site'
 
 export const metadata = buildMetadata({
   title: { absolute: `${SITE.name} — IT Services, Internship & Training in Lucknow` },
-  description: `${SITE.name}, Gomti Nagar, Lucknow: software development, web and app services, and fee-based internship and training programs with verifiable certificates.`,
+  description: `${SITE.name}, Gomti Nagar, Lucknow: software development, web and app services, and fee-based internship and training programs .`,
   path: '/',
 })
 
 const WHY = [
-  { t: 'Verifiable certificates', d: 'Every certificate has a unique ID and a QR code that anyone can check on this website.' },
-  { t: 'Clear process', d: 'Apply online, then track your application, payment and certificate status from your dashboard.' },
-  { t: 'Simple process', d: 'Apply online with your resume and our team gets in touch with the next steps.' },
-    { t: 'Local team in Lucknow', d: 'Reach us by call, WhatsApp or email, or visit us in Gomti Nagar.' },
+  { t: 'Hands-on approach', d: 'We learn and teach by doing real tasks, the same way we work on client projects.' },
+  { t: 'Simple process', d: 'Apply online and our team gets in touch with the next steps.' },
+  { t: 'Open careers', d: 'Job openings and internship programs are listed openly on the Career page.' },
+  { t: 'Local team in Lucknow', d: 'Reach us by call, WhatsApp or email, or visit us in Gomti Nagar.' },
 ]
 
 export default function HomePage() {
@@ -90,31 +90,29 @@ export default function HomePage() {
         </div>
       </section>
 
-           <section className="section" aria-labelledby="career">
+                <section className="section" aria-labelledby="career">
         <div className="container split">
           <div>
             <h2 id="career">Career, internship and training</h2>
             <p>
-              Our programs are fee-based and open to students who want practical experience. Program details, duration and
-              fees are listed on the Career page. No stipend is paid for these programs.
+              We hire for open positions, and run fee-based internship and training programs for students who want practical
+              experience. No stipend is paid for the internship programs.
             </p>
             <p>
-              Apply online with your resume, and our team will contact you with the next steps. Eligible students receive a
-              certificate that can be verified online.
+              See current job openings and internship programs on the Career page. Internship applications happen on our
+              learning portal.
             </p>
             <div className="hero-actions">
-              <Link href="/career" className="btn btn-secondary">See programs</Link>
-              <Link href="/career/apply" className="btn btn-primary">Apply now</Link>
+              <Link href="/career" className="btn btn-secondary">See openings and programs</Link>
             </div>
           </div>
           <div className="card">
-            <h3>How it works</h3>
+            <h3>How internship applications work</h3>
             <ol className="list-clean">
               <li>Choose a program on the Career page.</li>
-              <li>Fill the application form and upload your resume.</li>
-              <li>Our team contacts you with fee and payment details.</li>
-              <li>Complete the program.</li>
-              <li>Eligible students get a certificate that can be verified online.</li>
+              <li>Click Apply to go to our learning portal.</li>
+              <li>Register and log in on the portal.</li>
+              <li>Complete your application there.</li>
             </ol>
           </div>
         </div>
@@ -151,9 +149,9 @@ export default function HomePage() {
       <section className="section cta-band">
         <div className="container">
           <h2>Ready to start?</h2>
-          <p className="muted">Apply for a program or talk to our team first.</p>
+                    <p className="muted">Explore our openings or talk to our team first.</p>
           <div className="hero-actions" style={{ justifyContent: 'center' }}>
-          <Link href="/career/apply" className="btn btn-primary">Apply now</Link>
+            <Link href="/career" className="btn btn-primary">View careers</Link>
             <a href={`https://wa.me/${SITE.whatsapp}`} className="btn btn-outline" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
           </div>
         </div>

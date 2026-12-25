@@ -25,7 +25,6 @@ export const NAV = [
   { href: '/about', label: 'About Us' },
 { href: '/career', label: 'Career' },
   { href: '/placement', label: 'Placement' },
-  { href: '/verify', label: 'Verify Certificate' },
   { href: '/contact', label: 'Contact Us' },
 ]
 
@@ -48,3 +47,8 @@ export const ENQUIRY_SERVICES = [
 ] as const
 export const BUDGETS = ['Under ₹25,000', '₹25,000 – ₹1,00,000', '₹1,00,000 – ₹5,00,000', 'Above ₹5,00,000', 'Not sure yet'] as const
 export const TIMELINES = ['As soon as possible', 'Within 1 month', '1 – 3 months', 'Flexible'] as const
+
+// Career page
+export const JOB_TYPES = ['Full-time', 'Part-time', 'Contract'] as const
+// Where the internship "Apply" button sends visitors (the LMS). Set NEXT_PUBLIC_LMS_URL when the LMS is live.
+export const LMS_URL = (process.env.NEXT_PUBLIC_LMS_URL ?? '').trim()

@@ -7,7 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/about', 0.7],
     ['/career', 0.9],
     ['/placement', 0.6],
-    ['/verify', 0.5],
     ['/contact', 0.7],
   ]
   return pages.map(([path, priority]) => ({ url: `${SITE.url}${path}`, lastModified: new Date(), changeFrequency: 'weekly', priority }))

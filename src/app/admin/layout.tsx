@@ -7,14 +7,11 @@ export const metadata = { title: 'Admin', robots: { index: false, follow: false 
 
 const LINKS: [string, string, string | null][] = [
   ['/admin', 'Overview', null],
-  ['/admin/students', 'Students', 'students'],
-  ['/admin/applications', 'Applications', 'applications'],
-  ['/admin/courses', 'Courses & fees', 'courses'],
-  ['/admin/payments', 'Payments', 'payments'],
-  ['/admin/certificates', 'Certificates', 'certificates'],
-  ['/admin/eligibility', 'Eligibility rules', 'eligibility'],
+  ['/admin/job-applications', 'Job applications', 'jobs'],
+  ['/admin/jobs', 'Jobs', 'jobs'],
+  ['/admin/enquiries', 'Enquiries', 'enquiries'],
+  ['/admin/courses', 'Internship programs', 'courses'],
   ['/admin/placements', 'Placements', 'placements'],
-  ['/admin/content', 'Website content', 'content'],
   ['/admin/activity', 'Activity log', 'activity'],
 ]
 
